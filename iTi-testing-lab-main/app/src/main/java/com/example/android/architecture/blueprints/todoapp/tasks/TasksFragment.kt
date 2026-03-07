@@ -28,9 +28,14 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.room.Room
 import com.example.android.architecture.blueprints.todoapp.EventObserver
 import com.example.android.architecture.blueprints.todoapp.R
 import com.example.android.architecture.blueprints.todoapp.data.Task
+import com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository
+import com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource
+import com.example.android.architecture.blueprints.todoapp.data.source.local.ToDoDatabase
+import com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksRemoteDataSource
 import com.example.android.architecture.blueprints.todoapp.databinding.TasksFragBinding
 import com.example.android.architecture.blueprints.todoapp.util.setupRefreshLayout
 import com.example.android.architecture.blueprints.todoapp.util.setupSnackbar
@@ -43,7 +48,19 @@ import timber.log.Timber
  */
 class TasksFragment : Fragment() {
 
-    private val viewModel by viewModels<TasksViewModel>()
+    private val viewModel by viewModels<TasksViewModel>(factoryProducer = {
+
+        val database = Room.databaseBuilder(
+            requireActivity().application,
+            ToDoDatabase::class.java, "Tasks.db"
+        )
+            .build()
+        val tasksDAO = database.taskDao()
+        val localDataSource = TasksLocalDataSource(tasksDAO)
+        val remoteDataSource = TasksRemoteDataSource
+        val repository = DefaultTasksRepository(remoteDataSource, localDataSource)
+        TasksViewModelFactory(repository)
+    })
 
     private val args: TasksFragmentArgs by navArgs()
 
@@ -68,14 +85,17 @@ class TasksFragment : Fragment() {
                 viewModel.clearCompletedTasks()
                 true
             }
+
             R.id.menu_filter -> {
                 showFilteringPopUpMenu()
                 true
             }
+
             R.id.menu_refresh -> {
                 viewModel.loadTasks(true)
                 true
             }
+
             else -> false
         }
 

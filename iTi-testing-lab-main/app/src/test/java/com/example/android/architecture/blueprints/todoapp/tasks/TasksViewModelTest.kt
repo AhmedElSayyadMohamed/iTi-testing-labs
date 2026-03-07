@@ -2,13 +2,19 @@ package com.example.android.architecture.blueprints.todoapp.tasks
 
 import android.app.Application
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import androidx.lifecycle.MutableLiveData
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository
+import com.example.android.architecture.blueprints.todoapp.data.source.TaskRepositoryI
 import com.example.android.architecture.blueprints.todoapp.getOrAwaitValue
+import io.mockk.every
+import io.mockk.mockk
 import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.CoreMatchers.not
 import org.hamcrest.CoreMatchers.nullValue
 import org.hamcrest.MatcherAssert.assertThat
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,14 +22,25 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TasksViewModelTest {
 
+    private lateinit var tasksViewModel: TasksViewModel
+    private lateinit var repository: TaskRepositoryI
+
     @get:Rule
     val instantRule = InstantTaskExecutorRule()
 
+
+    @Before
+    fun setup() {
+        repository = mockk()
+        every {
+            repository.observeTasks()
+        } returns MutableLiveData()
+
+        tasksViewModel = TasksViewModel(repository)
+    }
+
     @Test
     fun addNewTask_setNewTaskEvent() {
-        // Given Create ViewModel
-        val application = ApplicationProvider.getApplicationContext<Application>()
-        val tasksViewModel = TasksViewModel(application)
 
         // when addNewTask is called
         tasksViewModel.addNewTask()
@@ -34,13 +51,8 @@ class TasksViewModelTest {
         assertThat(value.getContentIfNotHandled(), not(nullValue()))
     }
 
-
     @Test
     fun setFiltering_completedTasks_setsCompletedLabel() {
-
-        // Given Create ViewModel
-        val application = ApplicationProvider.getApplicationContext<Application>()
-        val tasksViewModel = TasksViewModel(application)
 
         // When add newFilter
         tasksViewModel.setFiltering(TasksFilterType.COMPLETED_TASKS)

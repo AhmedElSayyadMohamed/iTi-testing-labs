@@ -78,4 +78,10 @@ dependencies {
     testImplementation "androidx.test.ext:junit-ktx:$androidXTestExtKotlinRunnerVersion"
 
     testImplementation 'androidx.arch.core:core-testing:2.2.0'
+
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0'
+
+    //mockk
+    testImplementation "io.mockk:mockk:1.14.0"
+
 }
