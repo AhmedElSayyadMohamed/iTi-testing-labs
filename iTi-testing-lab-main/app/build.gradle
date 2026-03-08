@@ -50,6 +50,7 @@ dependencies {
     implementation "com.jakewharton.timber:timber:$timberVersion"
     implementation "androidx.legacy:legacy-support-v4:$androidXLegacySupport"
     implementation "androidx.room:room-runtime:$roomVersion"
+    implementation 'androidx.test:core-ktx:1.7.0'
     testImplementation 'junit:junit:4.12'
     kapt "androidx.room:room-compiler:$roomVersion"
 
@@ -83,5 +84,10 @@ dependencies {
 
     //mockk
     testImplementation "io.mockk:mockk:1.14.0"
+
+
+    androidTestImplementation "androidx.test:core-ktx:$androidXTestCoreVersion"
+    androidTestImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0'
+    androidTestImplementation 'androidx.arch.core:core-testing:2.2.0'
 
 }

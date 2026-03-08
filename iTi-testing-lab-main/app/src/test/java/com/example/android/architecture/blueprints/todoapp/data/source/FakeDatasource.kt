@@ -20,13 +20,12 @@ class FakeDatasource(var tasksList: MutableList<Task>? = mutableListOf()) : Task
         tasksList?.clear()
     }
 
-
     override suspend fun saveTask(task: Task) {
         tasksList?.add(task)
     }
 
 
-/////////////////////////////////////////
+    /////////////////////////////////////////
 
     override fun observeTasks(): LiveData<Result<List<Task>>> {
         TODO("Not yet implemented")

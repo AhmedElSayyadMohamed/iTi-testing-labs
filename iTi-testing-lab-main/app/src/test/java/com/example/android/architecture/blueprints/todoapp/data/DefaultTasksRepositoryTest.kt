@@ -14,6 +14,7 @@ class DefaultTasksRepositoryTest {
     private lateinit var repository: DefaultTasksRepository
     private lateinit var fakeRemoteDatasource: FakeDatasource
     private lateinit var fakeLocalDatasource: FakeDatasource
+
     private val localTasksList = listOf(
         Task(title = "task1", isCompleted = true),
         Task(title = "task1", isCompleted = true),
